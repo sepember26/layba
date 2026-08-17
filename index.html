@@ -3,431 +3,790 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class 12 IT Board Prep | Welcome Layba</title>
-  
-  <!-- Bootstrap 5 CSS & Icons -->
+  <title>laiba's Class 12 IT Board Masterclass</title>
+
+  <!-- Google Fonts & Bootstrap 5 CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-      --bg-dark: #0f172a;
-      --card-bg: rgba(255, 255, 255, 0.95);
+      --bg-dark: #090d16;
+      --card-bg: rgba(18, 26, 43, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --gradient-main: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #06b6d4 100%);
+      --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background: #0b0f19;
-      color: #1e293b;
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Ambient background glow */
-    .bg-glow {
+    /* Ambient Glowing Orbs */
+    .glow-orb-1 {
       position: fixed;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(236, 72, 153, 0.15) 40%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
       z-index: -1;
-      filter: blur(60px);
+      filter: blur(80px);
     }
 
-    /* Hero / Welcome Card */
-    .hero-card {
+    .glow-orb-2 {
+      position: fixed;
+      bottom: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+      z-index: -1;
+      filter: blur(80px);
+    }
+
+    /* Glassmorphism Containers */
+    .glass-card {
       background: var(--card-bg);
-      border-radius: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
 
-    .badge-name {
-      background: var(--primary-gradient);
+    .glass-card-sm {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card-sm:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.15);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: var(--gradient-main);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-weight: 800;
     }
 
-    .pill-tag {
-      background: rgba(99, 102, 241, 0.1);
-      color: #4f46e5;
-      font-weight: 600;
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      display: inline-block;
+    /* Quote Banner */
+    .quote-box {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));
+      border: 1px solid rgba(236, 72, 153, 0.3);
+      border-radius: 20px;
+      padding: 20px 25px;
+      position: relative;
     }
 
-    /* Quiz Container */
-    .quiz-card {
-      background: #ffffff;
-      border-radius: 22px;
-      border: none;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s ease;
-    }
-
-    /* Option Radio Buttons */
-    .option-box {
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px 18px;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      background: #f8fafc;
-      font-weight: 500;
-    }
-
-    .option-box:hover {
-      border-color: #818cf8;
-      background: #eef2ff;
-      transform: translateY(-2px);
-    }
-
-    .option-input:checked + .option-box {
-      border-color: #6366f1;
-      background: #ede9fe;
-      color: #4338ca;
-      font-weight: 600;
-    }
-
-    .option-box.correct {
-      border-color: #10b981 !important;
-      background: #d1fae5 !important;
-      color: #065f46 !important;
-    }
-
-    .option-box.incorrect {
-      border-color: #ef4444 !important;
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-    }
-
-    /* Hinglish Explain Box */
-    .hinglish-box {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border-left: 5px solid #f59e0b;
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 0.92rem;
-      color: #78350f;
-    }
-
+    /* Buttons */
     .btn-gradient {
-      background: var(--primary-gradient);
-      color: #ffffff;
+      background: var(--gradient-main);
+      color: #fff;
       border: none;
       font-weight: 600;
       border-radius: 14px;
       padding: 12px 28px;
-      box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
       transition: all 0.25s ease;
     }
 
     .btn-gradient:hover {
-      color: #ffffff;
+      color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.7);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.5);
     }
 
-    .btn-hinglish-toggle {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fcd34d;
-      font-weight: 600;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      padding: 6px 14px;
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 500;
+      border-radius: 14px;
+      padding: 12px 24px;
       transition: all 0.2s ease;
     }
 
-    .btn-hinglish-toggle:hover {
-      background: #fde68a;
-      color: #92400e;
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    .progress-bar-custom {
-      background: var(--primary-gradient);
+    .btn-hinglish {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-weight: 600;
       border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
     }
 
-    .score-circle {
-      width: 140px;
-      height: 140px;
+    .btn-hinglish:hover {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fef08a;
+    }
+
+    /* Quiz Radio Options */
+    .option-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-purple);
+      background: rgba(139, 92, 246, 0.08);
+    }
+
+    .option-radio:checked + .option-card {
+      border-color: var(--accent-purple);
+      background: rgba(139, 92, 246, 0.18);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+    }
+
+    .option-card.correct {
+      border-color: var(--accent-emerald) !important;
+      background: rgba(16, 185, 129, 0.2) !important;
+      color: #34d399 !important;
+    }
+
+    .option-card.incorrect {
+      border-color: #ef4444 !important;
+      background: rgba(239, 68, 68, 0.2) !important;
+      color: #fca5a5 !important;
+    }
+
+    /* Code Tags Styling */
+    code, pre {
+      font-family: 'Fira Code', monospace;
+      background: rgba(0, 0, 0, 0.4);
+      color: #38bdf8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.9em;
+    }
+
+    /* Hinglish Note Box */
+    .hinglish-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: #fef3c7;
+      font-size: 0.95rem;
+    }
+
+    /* Score Radial Box */
+    .score-badge {
+      width: 150px;
+      height: 150px;
       border-radius: 50%;
-      background: var(--primary-gradient);
+      background: var(--gradient-main);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: white;
       margin: 0 auto;
-      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 30px rgba(217, 70, 239, 0.4);
+    }
+
+    /* Progress bar */
+    .progress-custom {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+    }
+
+    .progress-bar-fill {
+      background: var(--gradient-main);
+      border-radius: 20px;
+      transition: width 0.3s ease;
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-glow"></div>
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
 
-  <div class="container py-5">
-    
-    <!-- PAGE 1: WELCOME SCREEN FOR LAYBA -->
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg py-3 border-bottom border-secondary border-opacity-10">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="p-2 rounded-3 bg-primary bg-opacity-20 text-primary border border-primary border-opacity-20">
+          <i class="bi bi-code-square fs-5"></i>
+        </span>
+        <span class="fw-bold text-white fs-5">IT Board Prep <span class="badge bg-danger ms-1 fs-6">Class 12</span></span>
+      </a>
+      <span class="badge rounded-pill bg-dark border border-secondary text-secondary px-3 py-2">
+        <i class="bi bi-person-fill me-1 text-info"></i> Welcome, <strong>laiba</strong>
+      </span>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+
+    <!-- REFRESH MOTIVATIONAL QUOTE BAR -->
+    <div class="quote-box mb-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-2 text-warning"><i class="bi bi-quote"></i></span>
+        <div>
+          <h6 class="text-warning mb-1 fw-bold">Daily Board Exam Motivation for laiba</h6>
+          <p id="quote-text" class="mb-0 text-light opacity-90 fst-italic">Loading your daily power quote...</p>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-glass text-nowrap" onclick="generateQuote()">
+        <i class="bi bi-arrow-clockwise me-1"></i> New Quote
+      </button>
+    </div>
+
+    <!-- ================= PAGE 1: WELCOME & SET SELECTION ================= -->
     <div id="welcome-screen" class="row justify-content-center">
-      <div class="col-lg-8 text-center">
-        <div class="hero-card p-5">
-          <span class="pill-tag mb-3"><i class="bi bi-mortarboard-fill me-1"></i> Class 12th Board Exam Revision</span>
-          
-          <h1 class="display-4 fw-bold mb-2">Welcome, <span class="badge-name">Layba!</span> ✨</h1>
-          <p class="lead text-muted mb-4">
-            Master the most critical & frequent <strong>HTML5 & CSS3</strong> questions for your 12th Information Technology Board Exam.
+      <div class="col-lg-10">
+        <div class="glass-card p-4 p-md-5 text-center mb-4">
+          <span class="badge bg-primary bg-opacity-20 text-info border border-primary border-opacity-30 px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-stars me-1"></i> Class 12th Information Technology (Subject Code 802/Advanced Web)
+          </span>
+
+          <h1 class="display-4 fw-extrabold text-white mb-3">
+            Ready to Ace Your Exams, <span class="gradient-text">laiba?</span> 🚀
+          </h1>
+          <p class="lead text-secondary mx-auto mb-4" style="max-width: 700px;">
+            Practice high-yielding board exam questions on <strong>HTML5 & CSS3</strong>. Select a specific practice set below or take the Grand Test!
           </p>
 
-          <!-- Board Exam High-Yield Topics Badges -->
-          <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-            <span class="badge bg-light text-dark border p-2"><i class="bi bi-code-slash text-primary"></i> HTML5 Form Controls</span>
-            <span class="badge bg-light text-dark border p-2"><i class="bi bi-filetype-css text-success"></i> CSS Selectors & Positioning</span>
-            <span class="badge bg-light text-dark border p-2"><i class="bi bi-play-btn text-danger"></i> Audio & Video Tags</span>
-            <span class="badge bg-light text-dark border p-2"><i class="bi bi-translate text-warning"></i> Hinglish Explanations</span>
+          <!-- PRACTICE SET CARDS -->
+          <div class="row g-3 text-start mb-4">
+            
+            <!-- Set 1 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="glass-card-sm p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-info bg-opacity-20 text-info">Set 01</span>
+                    <span class="text-secondary small"><i class="bi bi-question-circle me-1"></i> 10 MCQs</span>
+                  </div>
+                  <h5 class="fw-bold text-white mb-2"><i class="bi bi-ui-checks text-primary me-2"></i>HTML5 Form Controls</h5>
+                  <p class="text-secondary small">Covers Email, Range, Datalist, Autofocus, Required, Pattern, and Input Validations.</p>
+                </div>
+                <button class="btn btn-glass w-100 mt-3" onclick="startQuiz('set1')">
+                  Practice Set 1 <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Set 2 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="glass-card-sm p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-purple bg-opacity-20 text-purple" style="color:#c084fc;">Set 02</span>
+                    <span class="text-secondary small"><i class="bi bi-question-circle me-1"></i> 10 MCQs</span>
+                  </div>
+                  <h5 class="fw-bold text-white mb-2"><i class="bi bi-palette text-warning me-2"></i>CSS3 Styling & Selectors</h5>
+                  <p class="text-secondary small">Class vs ID, Box Model (Margin/Padding), Specificity, Pseudo-classes & Fonts.</p>
+                </div>
+                <button class="btn btn-glass w-100 mt-3" onclick="startQuiz('set2')">
+                  Practice Set 2 <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Set 3 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="glass-card-sm p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-success bg-opacity-20 text-success">Set 03</span>
+                    <span class="text-secondary small"><i class="bi bi-question-circle me-1"></i> 10 MCQs</span>
+                  </div>
+                  <h5 class="fw-bold text-white mb-2"><i class="bi bi-play-btn text-danger me-2"></i>Media, Layouts & Position</h5>
+                  <p class="text-secondary small">Audio/Video tags, CSS Positions (Fixed/Sticky), Flexbox, and Semantic Tags.</p>
+                </div>
+                <button class="btn btn-glass w-100 mt-3" onclick="startQuiz('set3')">
+                  Practice Set 3 <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+
           </div>
 
-          <div class="d-flex justify-content-center gap-3">
-            <button class="btn btn-gradient btn-lg px-4" onclick="startPractice()">
-              <i class="bi bi-rocket-takeoff me-2"></i>Start Practice Test
+          <!-- GRAND MOCK TEST BUTTON -->
+          <div class="p-4 rounded-4 bg-gradient border border-secondary border-opacity-20 d-flex align-items-center justify-content-between flex-wrap gap-3" style="background: rgba(139, 92, 246, 0.1);">
+            <div class="text-start">
+              <h5 class="fw-bold text-white mb-1"><i class="bi bi-trophy-fill text-warning me-2"></i>Full Board Exam Mock Test</h5>
+              <p class="text-secondary small mb-0">Randomized 10 questions combined from all 3 chapters for complete revision.</p>
+            </div>
+            <button class="btn btn-gradient px-4 py-2" onclick="startQuiz('grand')">
+              <i class="bi bi-lightning-charge-fill me-1"></i> Start Grand Test
             </button>
           </div>
 
-          <div class="mt-4 pt-3 border-top text-muted small">
-            <i class="bi bi-info-circle me-1"></i> 10 High-Weightage Board Questions • Detailed Hinglish explanations included!
-          </div>
         </div>
       </div>
     </div>
 
-    <!-- PAGE 2: PRACTICE QUIZ INTERFACE -->
+    <!-- ================= PAGE 2: QUIZ ARENA ================= -->
     <div id="quiz-screen" class="row justify-content-center d-none">
       <div class="col-lg-9">
         
-        <!-- Header Info Bar -->
+        <!-- Top Bar Info -->
         <div class="d-flex justify-content-between align-items-center mb-3 text-white">
-          <div>
-            <h5 class="mb-0 fw-bold"><i class="bi bi-person-circle me-2"></i>Layba's Board Practice</h5>
-            <small class="text-white-50">Class 12 IT (HTML5 & CSS)</small>
-          </div>
-          <div class="text-end">
-            <span id="question-count-badge" class="badge bg-primary px-3 py-2 fs-6">Question 1 / 10</span>
-          </div>
+          <button class="btn btn-sm btn-glass" onclick="backToHome()">
+            <i class="bi bi-arrow-left me-1"></i> Exit Test
+          </button>
+          <span id="current-set-title" class="badge bg-dark border border-secondary text-info px-3 py-2 fs-6">Set Title</span>
+          <span id="question-count-badge" class="badge bg-primary px-3 py-2 fs-6">Q 1 / 10</span>
         </div>
 
         <!-- Progress Bar -->
-        <div class="progress mb-4" style="height: 10px; background: rgba(255,255,255,0.15); border-radius: 10px;">
-          <div id="quiz-progress" class="progress-bar progress-bar-custom" role="progressbar" style="width: 10%;"></div>
+        <div class="progress progress-custom mb-4">
+          <div id="quiz-progress-fill" class="progress-bar-fill" style="width: 10%;"></div>
         </div>
 
-        <!-- Dynamic Question Card -->
-        <div class="quiz-card p-4 p-md-5">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <span id="topic-tag" class="pill-tag">HTML5 Forms</span>
-            <button id="hinglish-btn" class="btn btn-hinglish-toggle" onclick="toggleHinglish()">
+        <!-- Main Question Card -->
+        <div class="glass-card p-4 p-md-5">
+          
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span id="topic-tag" class="badge bg-secondary bg-opacity-20 text-info border border-info border-opacity-30">Topic</span>
+            <button id="hinglish-btn" class="btn btn-hinglish" onclick="toggleHinglish()">
               <i class="bi bi-translate me-1"></i> Explain in Hinglish
             </button>
           </div>
 
-          <!-- Question Text -->
-          <h4 id="question-text" class="fw-bold mb-4">Question loading...</h4>
+          <!-- Question Content -->
+          <h4 id="question-text" class="fw-bold text-white mb-4 line-height-base">
+            Loading Question...
+          </h4>
 
           <!-- Options Container -->
           <div id="options-container" class="d-flex flex-column gap-3 mb-4">
-            <!-- Options dynamically injected here -->
+            <!-- Dynamically injected -->
           </div>
 
-          <!-- Hinglish Explanation Box -->
+          <!-- Hinglish Explanation Drawer -->
           <div id="hinglish-explanation" class="hinglish-box mb-4 d-none">
-            <strong><i class="bi bi-lightbulb-fill me-1"></i> Samjhein Hinglish Mein:</strong>
-            <p id="hinglish-text" class="mb-0 mt-1"></p>
+            <div class="fw-bold mb-1"><i class="bi bi-lightbulb-fill text-warning me-1"></i> Concept Samjhein (Hinglish):</div>
+            <div id="hinglish-text">Explanation content...</div>
           </div>
 
-          <!-- Feedback Alert -->
+          <!-- Alert Result -->
           <div id="feedback-alert" class="alert d-none mb-4" role="alert"></div>
 
-          <!-- Action Buttons -->
-          <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-            <button id="check-btn" class="btn btn-primary px-4 py-2" onclick="checkAnswer()">
-              <i class="bi bi-check2-circle me-1"></i> Check Answer
-            </button>
-            <button id="next-btn" class="btn btn-gradient px-4 py-2 d-none" onclick="nextQuestion()">
-              Next Question <i class="bi bi-arrow-right ms-1"></i>
-            </button>
+          <!-- Footer Actions -->
+          <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-20">
+            <div class="text-secondary small">
+              <i class="bi bi-shield-check text-success me-1"></i> Class 12 Board Pattern
+            </div>
+            <div>
+              <button id="check-btn" class="btn btn-gradient px-4" onclick="checkAnswer()">
+                <i class="bi bi-check2-circle me-1"></i> Submit Answer
+              </button>
+              <button id="next-btn" class="btn btn-gradient px-4 d-none" onclick="nextQuestion()">
+                Next Question <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
           </div>
+
         </div>
 
       </div>
     </div>
 
-    <!-- PAGE 3: RESULT & SCORE SUMMARY -->
+    <!-- ================= PAGE 3: SCORE CARD ================= -->
     <div id="result-screen" class="row justify-content-center d-none">
       <div class="col-lg-8 text-center">
-        <div class="hero-card p-5">
-          <h2 class="fw-bold mb-3">Great Effort, <span class="badge-name">Layba!</span> 🎉</h2>
-          <p class="text-muted mb-4">Here is how well you prepared for your 12th Board IT Exam:</p>
+        <div class="glass-card p-5">
+          
+          <span class="badge bg-success bg-opacity-20 text-success border border-success border-opacity-30 px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-check-all me-1"></i> Test Completed
+          </span>
 
-          <div class="score-circle mb-4">
-            <span id="score-display" class="fs-1 fw-bold">0/10</span>
-            <span class="small text-white-50">Total Score</span>
+          <h2 class="fw-extrabold text-white mb-2">Well Done, <span class="gradient-text">laiba!</span> 🎉</h2>
+          <p class="text-secondary mb-4">Here is your final score for this session:</p>
+
+          <div class="score-badge mb-4">
+            <span id="final-score" class="display-4 fw-extrabold text-white">0/10</span>
+            <span class="small text-white-50">Score</span>
           </div>
 
-          <h4 id="verdict-text" class="fw-bold mb-2">Excellent Work!</h4>
-          <p id="verdict-desc" class="text-muted mb-4">You're on track to score full marks in Web Designing.</p>
+          <h4 id="result-verdict" class="fw-bold text-white mb-2">Excellent Performance!</h4>
+          <p id="result-desc" class="text-secondary mb-4 mx-auto" style="max-width: 500px;">
+            You have shown great clarity in HTML & CSS fundamentals!
+          </p>
 
-          <div class="d-flex justify-content-center gap-3">
-            <button class="btn btn-gradient px-4 py-3" onclick="restartQuiz()">
-              <i class="bi bi-arrow-clockwise me-1"></i> Retry Test
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <button class="btn btn-gradient px-4 py-3" onclick="retryCurrentSet()">
+              <i class="bi bi-arrow-clockwise me-1"></i> Retry This Set
             </button>
-            <button class="btn btn-outline-dark px-4 py-3" onclick="backToHome()">
-              <i class="bi bi-house me-1"></i> Back to Home
+            <button class="btn btn-glass px-4 py-3" onclick="backToHome()">
+              <i class="bi bi-grid-fill me-1"></i> Choose Another Set
             </button>
           </div>
+
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- Interactive Logic in Pure JavaScript -->
+  <!-- JAVASCRIPT LOGIC -->
   <script>
-    const questions = [
-      {
-        topic: "HTML5 Form Controls",
-        question: "Which HTML5 input type is used to accept input restricted strictly to a standard email address format?",
-        options: ["<input type='text'>", "<input type='mail'>", "<input type='email'>", "<input type='validate'>"],
-        correctIndex: 2,
-        hinglish: "<code>&lt;input type='email'&gt;</code> browser ko bolta hai ki automatically check kare format me '@' aur valid domain name hai ya nahi. Board exam me yeh frequently input validation me pucha jata hai."
-      },
-      {
-        topic: "CSS Basics",
-        question: "Which CSS property is used to specify whether an element's background image should scroll with the page or remain fixed?",
-        options: ["background-attachment", "background-position", "background-origin", "background-repeat"],
-        correctIndex: 0,
-        hinglish: "<code>background-attachment: fixed;</code> lagane se background screen par freeze rehta hai jab user scroll karta hai. Agar 'scroll' rakhein toh page ke sath scroll hota hai."
-      },
-      {
-        topic: "HTML5 Media",
-        question: "Which attribute in the <audio> or <video> tag is necessary so the user can play, pause, and adjust volume?",
-        options: ["autoplay", "controls", "loop", "src"],
-        correctIndex: 1,
-        hinglish: "Jab tak aap <code>controls</code> attribute nahi lagate, browser play/pause buttons, seek bar aur volume control screen par show nahi karta."
-      },
-      {
-        topic: "CSS Selectors",
-        question: "In CSS, which symbol is used to select elements having a specific 'id' attribute?",
-        options: [". (dot)", "# (hash)", "* (asterisk)", "> (greater than)"],
-        correctIndex: 1,
-        hinglish: "ID ke liye <code>#</code> (Hash) use hota hai (jaise <code>#header</code>) aur Class ke liye <code>.</code> (Dot) use hota hai (jaise <code>.btn</code>). Yeh 12th board ka regular 1-mark objective question hai!"
-      },
-      {
-        topic: "HTML5 Form Attributes",
-        question: "Which HTML5 attribute automatically focuses the cursor on a specific input field when the web page loads?",
-        options: ["placeholder", "required", "autofocus", "autocomplete"],
-        correctIndex: 2,
-        hinglish: "<code>autofocus</code> attribute dalne se page load hote hi cursor automatically us text box ke andar blink karne lagta hai bina mouse click kiye."
-      },
-      {
-        topic: "CSS Box Model",
-        question: "What is the correct order of layers in the CSS Box Model from outermost to innermost?",
-        options: [
-          "Margin → Border → Padding → Content",
-          "Content → Padding → Border → Margin",
-          "Border → Margin → Padding → Content",
-          "Padding → Border → Margin → Content"
-        ],
-        correctIndex: 0,
-        hinglish: "Sabse bahar <strong>Margin</strong> hota hai (space outside), fir <strong>Border</strong>, fir <strong>Padding</strong> (space inside border), aur sabse andar actual <strong>Content</strong> hota hai."
-      },
-      {
-        topic: "HTML5 Semantic Tags",
-        question: "Which of the following is a structural Semantic tag introduced in HTML5 for navigation links?",
-        options: ["<navigate>", "<nav>", "<links>", "<menu>"],
-        correctIndex: 1,
-        hinglish: "HTML5 me <code>&lt;nav&gt;</code> tag specially website ke major navigation menus aur links group karne ke liye banaya gaya hai."
-      },
-      {
-        topic: "CSS Positioning",
-        question: "Which CSS position value keeps an element relative to the browser viewport, staying in the same place even when scrolled?",
-        options: ["position: absolute;", "position: relative;", "position: fixed;", "position: static;"],
-        correctIndex: 2,
-        hinglish: "<code>position: fixed;</code> element ko viewport (browser screen) ke hisab se lock kar deta hai. Scroll karne par bhi apni jagah se nahi hilta."
-      },
-      {
-        topic: "HTML5 Form Validation",
-        question: "Which HTML5 attribute ensures that an input field cannot be left blank before form submission?",
-        options: ["validate", "must-fill", "required", "disabled"],
-        correctIndex: 2,
-        hinglish: "<code>required</code> attribute use karne se browser form submit nahi hone deta jab tak user us field me koi data na bhar de."
-      },
-      {
-        topic: "CSS Styling",
-        question: "Which CSS property is used to change the text color of an element?",
-        options: ["font-color", "text-color", "color", "foreground-color"],
-        correctIndex: 2,
-        hinglish: "Text ka color badalne ke liye sirf <code>color: red;</code> likha jata hai, <code>font-color</code> ya <code>text-color</code> valid CSS properties nahi hain."
-      }
+    // Motivational Quotes for laiba
+    const quotes = [
+      "Believe in yourself, laiba! 12th Board exams are just the first step to your big success story.",
+      "Consistency in HTML & CSS today will bring 100/100 in Information Technology tomorrow!",
+      "Small daily revisions lead to top board exam results. Keep shining, laiba! ✨",
+      "Focus on concepts, not memory. You've got all it takes to score top marks!",
+      "Code, revise, repeat! Practice makes perfect, laiba! 🚀"
     ];
 
-    let currentQuestionIndex = 0;
-    let score = 0;
-    let selectedOption = null;
+    // Helper: Escape HTML string to prevent display glitches with tags like <input>
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
 
-    function startPractice() {
+    // 30 Board Level Questions Divided into 3 Sets
+    const questionSets = {
+      set1: [
+        {
+          topic: "HTML5 Form Controls",
+          question: "Which HTML5 input type is used to restrict input strictly to a standard email address format?",
+          options: ["<input type='text'>", "<input type='mail'>", "<input type='email'>", "<input type='validate'>"],
+          correctIndex: 2,
+          hinglish: "<code>&lt;input type='email'&gt;</code> browser me built-in validation deta hai jo check karta hai ki user ne '@' aur domain properly enter kiya hai ya nahi."
+        },
+        {
+          topic: "HTML5 Form Attributes",
+          question: "Which attribute displays hint text inside an input box that disappears when the user starts typing?",
+          options: ["value", "placeholder", "title", "tooltip"],
+          correctIndex: 1,
+          hinglish: "<code>placeholder</code> attribute input box ke andar temporary grey text dikhata hai jo guide karta hai ki kya type karna hai."
+        },
+        {
+          topic: "Form Validation",
+          question: "Which HTML5 attribute ensures that a user cannot submit a form if the field is left empty?",
+          options: ["required", "validate", "important", "autofocus"],
+          correctIndex: 0,
+          hinglish: "<code>required</code> attribute use karne se browser form submit nahi karne deta jab tak field me koi value fill na ho."
+        },
+        {
+          topic: "HTML5 Form Controls",
+          question: "Which input type creates a slider control for selecting a number within a specified range?",
+          options: ["<input type='slider'>", "<input type='range'>", "<input type='number'>", "<input type='meter'>"],
+          correctIndex: 1,
+          hinglish: "<code>&lt;input type='range'&gt;</code> se screen par ek visual slider bar ban jata hai jisse min aur max values select hoti hain."
+        },
+        {
+          topic: "HTML5 Auto Suggest",
+          question: "Which tag is used alongside an <input> element to provide a pre-defined list of auto-complete options?",
+          options: ["<select>", "<option>", "<datalist>", "<list>"],
+          correctIndex: 2,
+          hinglish: "<code>&lt;datalist&gt;</code> element input field me drop-down auto-suggestions dene ke kaam aata hai jab user type karna shuru karta hai."
+        },
+        {
+          topic: "HTML5 Attributes",
+          question: "Which attribute automatically focuses the cursor inside a specific text field as soon as the webpage loads?",
+          options: ["autofocus", "active", "startfocus", "pointer"],
+          correctIndex: 0,
+          hinglish: "<code>autofocus</code> attribute page load hote hi user ka cursor us text box me automatically blinking mode me le aata hai."
+        },
+        {
+          topic: "Form Attributes",
+          question: "Which HTTP method sends form data securely by embedding it inside the body of the HTTP request?",
+          options: ["GET", "POST", "SUBMIT", "SEND"],
+          correctIndex: 1,
+          hinglish: "<code>POST</code> method sensitive data (jaise password) ko URL me hide karke secure tarike se server par bhejta hai, jabki <code>GET</code> URL me dikhta hai."
+        },
+        {
+          topic: "HTML5 Input Controls",
+          question: "Which HTML5 input type allows users to pick a date using a native graphical calendar control?",
+          options: ["<input type='calendar'>", "<input type='date'>", "<input type='datepicker'>", "<input type='time'>"],
+          correctIndex: 1,
+          hinglish: "<code>&lt;input type='date'&gt;</code> browser me ek popup calendar kholta hai jisse user date easily choose kar sakta hai."
+        },
+        {
+          topic: "HTML5 Validation",
+          question: "Which attribute accepts a Regular Expression (RegEx) to validate the pattern of input text?",
+          options: ["regex", "format", "pattern", "validate"],
+          correctIndex: 2,
+          hinglish: "<code>pattern</code> attribute me Regular Expressions use hote hain (jaise Phone number ya Pincode format validate karne ke liye)."
+        },
+        {
+          topic: "HTML5 Attributes",
+          question: "Which attribute allows selecting multiple files at once in an <input type='file'> element?",
+          options: ["multiple", "many", "multiselect", "allow-all"],
+          correctIndex: 0,
+          hinglish: "<code>multiple</code> attribute dalne se user file browser dialog me ek se zyada files ek sath select kar sakta hai."
+        }
+      ],
+      set2: [
+        {
+          topic: "CSS Selectors",
+          question: "In CSS, which symbol is used to target an element using its 'id' attribute?",
+          options: [". (dot)", "# (hash)", "* (asterisk)", "> (greater than)"],
+          correctIndex: 1,
+          hinglish: "ID selector ke liye <code>#</code> (Hash) ka upyog hota hai (jaise <code>#header</code>). Class ke liye <code>.</code> (Dot) use hota hai."
+        },
+        {
+          topic: "CSS Box Model",
+          question: "Which component of the CSS Box Model creates transparent space OUTSIDE the border of an element?",
+          options: ["Padding", "Border", "Margin", "Content"],
+          correctIndex: 2,
+          hinglish: "<strong>Margin</strong> element ke border ke bahar ka space hota hai. <strong>Padding</strong> border aur content ke beech ka space hota hai."
+        },
+        {
+          topic: "CSS Specificity",
+          question: "Which type of CSS styling has the HIGHEST precedence and overrides external stylesheet rules?",
+          options: ["Internal CSS", "External CSS", "Inline CSS", "Browser Default"],
+          correctIndex: 2,
+          hinglish: "<code>style='color:red;'</code> (Inline CSS) ki priority sabse zyada hoti hai aur yeh baaki sabhi CSS rules ko override kar deti hai."
+        },
+        {
+          topic: "CSS Selectors",
+          question: "Which CSS pseudo-class is used to change the style of an element when a user moves their mouse over it?",
+          options: [":active", ":focus", ":hover", ":visited"],
+          correctIndex: 2,
+          hinglish: "<code>:hover</code> pseudo-class tab trigger hoti hai jab mouse pointer kisi element ke upar hover karta hai."
+        },
+        {
+          topic: "CSS Typography",
+          question: "Which CSS property is used to make text bold?",
+          options: ["text-style: bold;", "font-weight: bold;", "font-style: bold;", "text-weight: bold;"],
+          correctIndex: 1,
+          hinglish: "Text ko bold karne ke liye CSS property <code>font-weight: bold;</code> ya numeric values (jaise 700) ka upyog hota hai."
+        },
+        {
+          topic: "CSS Box Model",
+          question: "What does the declaration 'box-sizing: border-box;' do in CSS?",
+          options: [
+            "Adds extra margin to border",
+            "Includes padding & border in total width & height",
+            "Removes border from box",
+            "Makes box circular"
+          ],
+          correctIndex: 1,
+          hinglish: "<code>box-sizing: border-box;</code> karne se padding aur border element ki width ke andar hi adjust ho jaate hain, bahar nahi nikalte."
+        },
+        {
+          topic: "CSS Selectors",
+          question: "What does the universal selector '*' in CSS target?",
+          options: ["Only <div> tags", "All elements on the webpage", "Only headings", "First element of page"],
+          correctIndex: 1,
+          hinglish: "<code>*</code> (Asterisk) universal selector hota hai jo HTML page ke har ek single element par CSS apply kar deta hai."
+        },
+        {
+          topic: "CSS Colors",
+          question: "Which CSS property is used to set the text color of an element?",
+          options: ["text-color", "font-color", "color", "fg-color"],
+          correctIndex: 2,
+          hinglish: "Text color badalne ke liye sirf <code>color</code> property likhi jaati hai (e.g., <code>color: blue;</code>)."
+        },
+        {
+          topic: "CSS Units",
+          question: "Which CSS length unit is relative to the font-size of the root element (<html>)?",
+          options: ["em", "rem", "px", "%"],
+          correctIndex: 1,
+          hinglish: "<code>rem</code> (Root EM) hamesha <code>&lt;html&gt;</code> root font size ke hisab se scale hota hai, jo responsive design me best hai."
+        },
+        {
+          topic: "CSS Styling",
+          question: "How do you group multiple CSS selectors (e.g., h1, h2, p) to share the same style?",
+          options: ["Separate with space", "Separate with comma (,)", "Separate with plus (+)", "Separate with dot (.)"],
+          correctIndex: 1,
+          hinglish: "Jab multiple elements ko same CSS deni ho toh comma use karte hain: <code>h1, h2, p { color: white; }</code>."
+        }
+      ],
+      set3: [
+        {
+          topic: "HTML5 Media",
+          question: "Which attribute must be added to the <audio> or <video> tag to show play, pause, and volume controls?",
+          options: ["autoplay", "controls", "buttons", "media-bar"],
+          correctIndex: 1,
+          hinglish: "Bina <code>controls</code> attribute ke browser video/audio player ke play/pause buttons display nahi karta."
+        },
+        {
+          topic: "CSS Positioning",
+          question: "Which CSS position value locks an element relative to the browser viewport so it stays fixed on scroll?",
+          options: ["position: absolute;", "position: relative;", "position: fixed;", "position: static;"],
+          correctIndex: 2,
+          hinglish: "<code>position: fixed;</code> screen par element ko freeze kar deta hai. Page chahe kitna bhi scroll ho, wo usi jagah dikhta hai."
+        },
+        {
+          topic: "HTML5 Semantic Tags",
+          question: "Which HTML5 semantic element is designed specifically for navigation links?",
+          options: ["<navigation>", "<nav>", "<menu>", "<links>"],
+          correctIndex: 1,
+          hinglish: "<code>&lt;nav&gt;</code> tag website ke header/footer navigation links group karne ke liye use hota hai."
+        },
+        {
+          topic: "HTML5 Media",
+          question: "Inside an <audio> or <video> tag, which child tag specifies multiple media resource files?",
+          options: ["<media>", "<source>", "<track>", "<link>"],
+          correctIndex: 1,
+          hinglish: "<code>&lt;source src='video.mp4' type='video/mp4'&gt;</code> se browser alag-alag file formats choose kar sakta hai."
+        },
+        {
+          topic: "CSS Flexbox",
+          question: "In CSS Flexbox, which property aligns items horizontally along the main axis?",
+          options: ["align-items", "justify-content", "flex-direction", "align-content"],
+          correctIndex: 1,
+          hinglish: "<code>justify-content</code> main axis (horizontal) par items align karta hai (jaise flex-start, center, space-between)."
+        },
+        {
+          topic: "CSS Display",
+          question: "Which CSS property hides an element from the page completely without taking up any layout space?",
+          options: ["visibility: hidden;", "display: none;", "opacity: 0;", "margin: -9999px;"],
+          correctIndex: 1,
+          hinglish: "<code>display: none;</code> element ko DOM se completely hide kar deta hai aur jagah bhi nahi gherata. Jabki <code>visibility: hidden;</code> space gherata hai."
+        },
+        {
+          topic: "CSS Positioning",
+          question: "Which CSS property determines the stacking order (front-to-back overlap) of positioned elements?",
+          options: ["depth", "layer", "z-index", "order"],
+          correctIndex: 2,
+          hinglish: "Higher <code>z-index</code> wale elements screen par baaki elements ke upar (front me) dikhte hain."
+        },
+        {
+          topic: "HTML5 Embed",
+          question: "Which HTML element is used to embed another HTML document or web page inside the current page?",
+          options: ["<embed>", "<object>", "<iframe>", "<frame>"],
+          correctIndex: 2,
+          hinglish: "<code>&lt;iframe src='url'&gt;</code> se aap Google Maps, Youtube Videos ya doosri website apne page par dikha sakte ho."
+        },
+        {
+          topic: "CSS Float",
+          question: "Which CSS property is used to prevent elements from floating next to a floated element?",
+          options: ["clear", "stop-float", "float: none;", "overflow"],
+          correctIndex: 0,
+          hinglish: "<code>clear: both;</code> attribute lagane se element float layout ke neeche shift ho jata hai aur wrap nahi hota."
+        },
+        {
+          topic: "HTML5 Semantic Tags",
+          question: "Which tag is used for self-contained content that could be distributed independently (e.g. blog post or news item)?",
+          options: ["<section>", "<article>", "<aside>", "<div>"],
+          correctIndex: 1,
+          hinglish: "<code>&lt;article&gt;</code> semantic tag independent, reusable content like news articles, blog posts ke liye hota hai."
+        }
+      ]
+    };
+
+    // State Variables
+    let currentSetKey = 'set1';
+    let currentQuestionIndex = 0;
+    let currentQuestions = [];
+    let score = 0;
+    let selectedOptionIndex = null;
+
+    // Load Motivational Quote on Startup
+    function generateQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById('quote-text').innerText = quotes[randomIndex];
+    }
+
+    // Start Quiz Function
+    function startQuiz(setKey) {
+      currentSetKey = setKey;
+      score = 0;
+      currentQuestionIndex = 0;
+
+      if (setKey === 'grand') {
+        // Combine questions from all sets and shuffle 10 questions
+        const combined = [
+          ...questionSets.set1,
+          ...questionSets.set2,
+          ...questionSets.set3
+        ];
+        currentQuestions = combined.sort(() => 0.5 - Math.random()).slice(0, 10);
+        document.getElementById('current-set-title').innerText = "Grand Board Exam Mock";
+      } else {
+        currentQuestions = [...questionSets[setKey]];
+        const titles = { set1: "Set 1: HTML5 Forms", set2: "Set 2: CSS3 Styling", set3: "Set 3: Media & Layouts" };
+        document.getElementById('current-set-title').innerText = titles[setKey];
+      }
+
       document.getElementById('welcome-screen').classList.add('d-none');
       document.getElementById('result-screen').classList.add('d-none');
       document.getElementById('quiz-screen').classList.remove('d-none');
-      currentQuestionIndex = 0;
-      score = 0;
-      loadQuestion();
+
+      renderQuestion();
     }
 
-    function loadQuestion() {
-      const q = questions[currentQuestionIndex];
-      selectedOption = null;
+    // Render Current Question Safely
+    function renderQuestion() {
+      selectedOptionIndex = null;
+      const q = currentQuestions[currentQuestionIndex];
 
-      // Update UI elements
-      document.getElementById('question-count-badge').innerText = `Question ${currentQuestionIndex + 1} / ${questions.length}`;
-      document.getElementById('quiz-progress').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+      // Update Top Status
+      document.getElementById('question-count-badge').innerText = `Q ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+      document.getElementById('quiz-progress-fill').style.width = `${((currentQuestionIndex + 1) / currentQuestions.length) * 100}%`;
       document.getElementById('topic-tag').innerText = q.topic;
-      document.getElementById('question-text').innerText = q.question;
-      document.getElementById('hinglish-text').innerHTML = q.hinglish;
 
-      // Reset feedback and hinglish box
+      // Safely render question text
+      document.getElementById('question-text').innerText = q.question;
+
+      // Safely render Hinglish Text
+      document.getElementById('hinglish-text').innerHTML = q.hinglish;
       document.getElementById('hinglish-explanation').classList.add('d-none');
+
+      // Reset Actions & Feedback
       document.getElementById('feedback-alert').className = "alert d-none mb-4";
       document.getElementById('check-btn').classList.remove('d-none');
       document.getElementById('next-btn').classList.add('d-none');
 
-      // Populate Options
-      const optionsContainer = document.getElementById('options-container');
-      optionsContainer.innerHTML = '';
+      // Render Options Safely (Escaping code tags so they don't break layout)
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
 
-      q.options.forEach((opt, idx) => {
+      q.options.forEach((optText, idx) => {
         const optionId = `opt-${idx}`;
-        const optHtml = `
+        const safeText = escapeHtml(optText);
+
+        const optionHtml = `
           <div>
-            <input type="radio" name="quiz-opt" id="${optionId}" class="d-none option-input" onchange="selectOption(${idx})">
-            <label for="${optionId}" class="option-box w-100 d-block" id="label-${idx}">
-              <span class="me-2 fw-bold text-muted">${String.fromCharCode(65 + idx)}.</span> ${opt}
+            <input type="radio" name="quiz-radio" id="${optionId}" class="d-none option-radio" onchange="selectOption(${idx})">
+            <label for="${optionId}" class="option-card w-100" id="card-${idx}">
+              <span class="me-3 badge bg-secondary bg-opacity-30 text-white rounded-circle p-2" style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center;">
+                ${String.fromCharCode(65 + idx)}
+              </span>
+              <span>${safeText}</span>
             </label>
           </div>
         `;
-        optionsContainer.insertAdjacentHTML('beforeend', optHtml);
+        container.insertAdjacentHTML('beforeend', optionHtml);
       });
     }
 
     function selectOption(index) {
-      selectedOption = index;
+      selectedOptionIndex = index;
     }
 
     function toggleHinglish() {
@@ -436,31 +795,33 @@
     }
 
     function checkAnswer() {
-      if (selectedOption === null) {
-        alert("Layba, please choose an option first!");
+      if (selectedOptionIndex === null) {
+        alert("laiba, please choose an option first!");
         return;
       }
 
-      const q = questions[currentQuestionIndex];
+      const q = currentQuestions[currentQuestionIndex];
       const correctIdx = q.correctIndex;
-      const feedbackAlert = document.getElementById('feedback-alert');
+      const alertBox = document.getElementById('feedback-alert');
 
       // Disable inputs
-      document.querySelectorAll("input[name='quiz-opt']").forEach(el => el.disabled = true);
+      document.querySelectorAll("input[name='quiz-radio']").forEach(i => i.disabled = true);
 
-      if (selectedOption === correctIdx) {
+      if (selectedOptionIndex === correctIdx) {
         score++;
-        document.getElementById(`label-${selectedOption}`).classList.add('correct');
-        feedbackAlert.className = "alert alert-success d-block mb-4 fw-semibold";
-        feedbackAlert.innerHTML = "<i class='bi bi-check-circle-fill me-2'></i>Shabash Layba! Sahi jawab! (Correct Answer)";
+        document.getElementById(`card-${selectedOptionIndex}`).classList.add('correct');
+        alertBox.className = "alert alert-success d-block mb-4 border-0 text-success fw-bold";
+        alertBox.style.background = "rgba(16, 185, 129, 0.15)";
+        alertBox.innerHTML = "<i class='bi bi-check-circle-fill me-2'></i>Sahi Jawab, laiba! (Correct Answer)";
       } else {
-        document.getElementById(`label-${selectedOption}`).classList.add('incorrect');
-        document.getElementById(`label-${correctIdx}`).classList.add('correct');
-        feedbackAlert.className = "alert alert-danger d-block mb-4 fw-semibold";
-        feedbackAlert.innerHTML = `<i class='bi bi-x-circle-fill me-2'></i>Oops! Sahi jawab option (${String.fromCharCode(65 + correctIdx)}) hai.`;
+        document.getElementById(`card-${selectedOptionIndex}`).classList.add('incorrect');
+        document.getElementById(`card-${correctIdx}`).classList.add('correct');
+        alertBox.className = "alert alert-danger d-block mb-4 border-0 text-danger fw-bold";
+        alertBox.style.background = "rgba(239, 68, 68, 0.15)";
+        alertBox.innerHTML = `<i class='bi bi-x-circle-fill me-2'></i>Galat Jawab! Sahi option (${String.fromCharCode(65 + correctIdx)}) hai.`;
       }
 
-      // Automatically reveal Hinglish notes for solid revision
+      // Auto-show Hinglish explanation for clarity
       document.getElementById('hinglish-explanation').classList.remove('d-none');
       document.getElementById('check-btn').classList.add('d-none');
       document.getElementById('next-btn').classList.remove('d-none');
@@ -468,43 +829,49 @@
 
     function nextQuestion() {
       currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) {
-        loadQuestion();
+      if (currentQuestionIndex < currentQuestions.length) {
+        renderQuestion();
       } else {
-        showResults();
+        finishQuiz();
       }
     }
 
-    function showResults() {
+    function finishQuiz() {
       document.getElementById('quiz-screen').classList.add('d-none');
       document.getElementById('result-screen').classList.remove('d-none');
 
-      document.getElementById('score-display').innerText = `${score}/${questions.length}`;
+      document.getElementById('final-score').innerText = `${score}/${currentQuestions.length}`;
 
-      const verdictTitle = document.getElementById('verdict-text');
-      const verdictDesc = document.getElementById('verdict-desc');
+      const verdictTitle = document.getElementById('result-verdict');
+      const verdictDesc = document.getElementById('result-desc');
 
       if (score >= 8) {
-        verdictTitle.innerText = "Outstanding Performance! 🌟";
-        verdictDesc.innerText = "Layba, your HTML5 & CSS basics are solid for the 12th Board Exam! Keep it up!";
+        verdictTitle.innerText = "Fantastic Work, laiba! 🌟";
+        verdictDesc.innerText = "Your understanding of HTML & CSS is top notch! You're fully ready to score full marks in your 12th Board IT exam.";
       } else if (score >= 5) {
-        verdictTitle.innerText = "Good Effort! 📚";
-        verdictDesc.innerText = "You have a good grasp. Just revise the CSS Box Model and Form attributes one more time.";
+        verdictTitle.innerText = "Good Effort! 👍";
+        verdictDesc.innerText = "You have good basic clarity. Just review the Hinglish concepts you missed and try once more!";
       } else {
-        verdictTitle.innerText = "Practice Makes Perfect! 💪";
-        verdictDesc.innerText = "Click retry to review all the Hinglish concepts and try again.";
+        verdictTitle.innerText = "Keep Practicing! 💪";
+        verdictDesc.innerText = "Don't worry! HTML & CSS requires continuous practice. Hit retry to attempt these questions again.";
       }
     }
 
-    function restartQuiz() {
-      startPractice();
+    function retryCurrentSet() {
+      startQuiz(currentSetKey);
     }
 
     function backToHome() {
-      document.getElementById('result-screen').classList.add('d-none');
       document.getElementById('quiz-screen').classList.add('d-none');
+      document.getElementById('result-screen').classList.add('d-none');
       document.getElementById('welcome-screen').classList.remove('d-none');
+      generateQuote();
     }
+
+    // Initialize Page
+    window.onload = function() {
+      generateQuote();
+    };
   </script>
 </body>
 </html>
